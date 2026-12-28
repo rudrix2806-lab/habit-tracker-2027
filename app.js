@@ -42,8 +42,53 @@ function renderMonths() {
   sel.onchange = () => { activeMonth = sel.value; render(); };
 }
 
+function drawDailyChart(dayScores) {
+  const canvas = document.getElementById("dailyChart");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(300, rect.width || 600);
+  const h = 170;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 32, padR = 10, padT = 10, padB = 22;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  ctx.strokeStyle = "#d7d0c2";
+  ctx.lineWidth = 1;
+  ctx.fillStyle = "#556860";
+  ctx.font = "11px system-ui, sans-serif";
+  [0, 50, 100].forEach(p => {
+    const y = padT + plotH - (p / 100) * plotH;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillText(p + "%", 2, y + 4);
+  });
+
+  const n = dayScores.length;
+  const gap = 3;
+  const bw = Math.max(4, (plotW - gap * (n - 1)) / n);
+  dayScores.forEach((pct, i) => {
+    const bh = (pct / 100) * plotH;
+    const x = padL + i * (bw + gap);
+    const y = padT + plotH - bh;
+    ctx.fillStyle = pct === 100 ? "#1f5a46" : pct > 0 ? "#4a9677" : "#e3dcd0";
+    ctx.beginPath();
+    ctx.roundRect(x, y, bw, Math.max(2, bh), [3, 3, 0, 0]);
+    ctx.fill();
+    if ((i + 1) % 5 === 0 || i === 0) {
+      ctx.fillStyle = "#556860";
+      ctx.fillText(String(i + 1), x, h - 5);
+    }
+  });
+}
+
 function render() {
   const [mKey, mLabel, days] = MONTHS.find(([k]) => k === activeMonth);
+  document.getElementById("monthTitle").textContent = mLabel;
   const table = document.getElementById("trackerTable");
 
   let head = `<tr><th class="habit-col">${mLabel}</th>`;
@@ -52,6 +97,8 @@ function render() {
 
   let doneTotal = 0;
   const possibleTotal = state.habits.length * days;
+  const dayCounts = new Array(days).fill(0);
+  const habitBarsHtml = [];
 
   let body = "";
   for (const h of state.habits) {
@@ -60,13 +107,25 @@ function render() {
     for (let d = 1; d <= days; d++) {
       const key = `${mKey}-${String(d).padStart(2, "0")}:${h.id}`;
       const checked = !!state.checks[key];
-      if (checked) { rowDone++; doneTotal++; }
+      if (checked) { rowDone++; doneTotal++; dayCounts[d - 1]++; }
       body += `<td><input type="checkbox" data-key="${key}" ${checked ? "checked" : ""} /></td>`;
     }
     body += `<td><strong>${rowDone}/${days}</strong></td></tr>`;
+
+    const hpct = days ? Math.round((rowDone / days) * 100) : 0;
+    habitBarsHtml.push(`
+      <div class="hbar-row">
+        <div class="hbar-meta"><span>${escapeHtml(h.name)}</span><span>${rowDone}/${days} (${hpct}%)</span></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${hpct}%"></div></div>
+      </div>
+    `);
   }
 
   table.innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="${days + 2}">Upar se apni marzi ki habit add karo.</td></tr>`}</tbody>`;
+  document.getElementById("habitBars").innerHTML = habitBarsHtml.join("") || `<div class="hbar-meta"><span>No habits yet</span></div>`;
+
+  const dayScores = dayCounts.map(c => state.habits.length ? Math.round((c / state.habits.length) * 100) : 0);
+  drawDailyChart(dayScores);
 
   const pct = possibleTotal ? Math.round((doneTotal / possibleTotal) * 100) : 0;
   document.getElementById("statsBar").innerHTML = `
@@ -112,7 +171,7 @@ document.getElementById("exportBtn").onclick = () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "habits-2027-backup.json";
+  a.download = `habits-${activeMonth}-backup.json`;
   a.click();
 };
 
@@ -128,6 +187,8 @@ document.getElementById("importInput").onchange = async (e) => {
     }
   } catch (_) {}
 };
+
+window.addEventListener("resize", () => render());
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});

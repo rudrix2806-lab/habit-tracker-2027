@@ -12,21 +12,38 @@
   <header class="top">
     <div>
       <h1>2027 Habit Tracker</h1>
-      <p>Custom habits • All 12 months • Offline PWA</p>
+      <p>Custom habits • Jan–Dec 2027 • Charts + Offline PWA</p>
     </div>
     <div class="actions">
-      <select id="monthSelect"></select>
+      <select id="monthSelect" aria-label="Select Month"></select>
       <button id="exportBtn" type="button">Export JSON</button>
       <label class="import-btn">Import <input id="importInput" type="file" accept=".json" hidden /></label>
     </div>
   </header>
 
   <section class="add-bar">
-    <input id="habitInput" type="text" placeholder="Nayi habit likho (e.g. 5 AM Run, Physics Qs...)" />
+    <input id="habitInput" type="text" placeholder="Nayi habit likho (e.g. 5:00 AM Run, PW Lecture...)" />
     <button id="addHabitBtn" type="button">+ Add Habit</button>
   </section>
 
   <section class="stats" id="statsBar"></section>
+
+  <section class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-head">
+        <h2>Daily Score (%)</h2>
+        <span id="monthTitle"></span>
+      </div>
+      <canvas id="dailyChart" height="170"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-head">
+        <h2>Habit Breakdown</h2>
+        <span>Done vs Target</span>
+      </div>
+      <div id="habitBars" class="habit-bars"></div>
+    </div>
+  </section>
 
   <main class="table-wrap">
     <table id="trackerTable"></table>
