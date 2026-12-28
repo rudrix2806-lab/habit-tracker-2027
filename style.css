@@ -1,0 +1,109 @@
+:root {
+  --bg: #1f5a46;
+  --panel: #f7f4eb;
+  --ink: #17241f;
+  --muted: #556860;
+  --accent: #2c7a5b;
+  --gold: #f0b464;
+  --border: #d7d0c2;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 14px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.top h1 { margin: 0; font-size: 1.4rem; }
+.top p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.88; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, button, .import-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--gold);
+  color: var(--ink);
+}
+select { background: #fff; }
+.add-bar {
+  display: flex;
+  gap: 8px;
+  background: var(--panel);
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.add-bar input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.add-bar button { background: var(--accent); color: #fff; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.stat .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+.stat .v { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+.table-wrap {
+  background: var(--panel);
+  border-radius: 12px;
+  overflow: auto;
+  border: 1px solid var(--border);
+}
+table { border-collapse: collapse; width: 100%; min-width: 780px; }
+th, td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid #ece6da;
+  padding: 6px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+th.habit-col, td.habit-col {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+  text-align: left;
+  min-width: 190px;
+  z-index: 2;
+}
+th { background: #ebe5d8; font-weight: 700; }
+.habit-row-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.del-btn {
+  background: #e5e0d5;
+  padding: 2px 7px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+}
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}

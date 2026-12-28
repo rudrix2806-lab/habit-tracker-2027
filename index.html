@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f5a46" />
+  <link rel="manifest" href="manifest.json" />
+  <title>2027 Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>2027 Habit Tracker</h1>
+      <p>Custom habits • All 12 months • Offline PWA</p>
+    </div>
+    <div class="actions">
+      <select id="monthSelect"></select>
+      <button id="exportBtn" type="button">Export JSON</button>
+      <label class="import-btn">Import <input id="importInput" type="file" accept=".json" hidden /></label>
+    </div>
+  </header>
+
+  <section class="add-bar">
+    <input id="habitInput" type="text" placeholder="Nayi habit likho (e.g. 5 AM Run, Physics Qs...)" />
+    <button id="addHabitBtn" type="button">+ Add Habit</button>
+  </section>
+
+  <section class="stats" id="statsBar"></section>
+
+  <main class="table-wrap">
+    <table id="trackerTable"></table>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

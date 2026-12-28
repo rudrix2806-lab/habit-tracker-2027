@@ -1,0 +1,8 @@
+{
+  "name": "2027 Habit Tracker",
+  "short_name": "2027 Habits",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1f5a46",
+  "theme_color": "#1f5a46"
+}
